@@ -191,6 +191,7 @@
       .paywall h4 { margin: 0 0 8px; font-size: 1.25rem; }
       .paywall p { margin: 0 0 10px; color: var(--ink-dim); }
       .paywall .price-line { color: var(--gold-soft); font-weight: 700; font-size: 1.05rem; }
+      .trial-form{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}.trial-form input{flex:1;min-width:200px;padding:12px 14px;border-radius:12px;border:1px solid var(--line,#e5d5dc);font-size:1rem}.trial-btn{border:none;cursor:pointer;text-decoration:none;display:inline-block}.trial-done{margin-top:10px}.trial-note{color:var(--ink-dim);font-size:.9rem}
       .paywall .cta {
         display: inline-block; margin-top: 8px; background: var(--rose); color: #fff;
         font-weight: 700; border-radius: 999px; padding: 13px 24px; font-size: 1rem;
@@ -270,7 +271,7 @@
 
       <div class="status-row">
         <span class="pill"><span class="dot"></span> Agent active</span>
-        <span class="pill pill-price">$25 for your first 7 days — then $100/month</span>
+        <span class="pill pill-price">$5 for your first 7 days — then pick your plan</span>
       </div>
 
       <img class="app-hero" src="noor-app.webp" alt="AI Agent Noor by Nova">
@@ -313,8 +314,17 @@
           <div class="paywall" id="paywall" role="status">
             <h4>Your demo is complete 🎉</h4>
             <p>You've seen what Agent Noor can do — leads, emails, profiles, and automations that run while you're with a client.</p>
-            <p class="price-line">Start your plan: $25 for your first 7 days, then $100/month.</p>
-            <span class="cta">Message Nova on Facebook to start</span>
+            <p class="price-line">$5 for your first 7 days — then pick your plan: $10, $25, or $50 a month.</p>
+            <p>Ready to start your 7 days? Drop your email and we'll send you the payment link:</p>
+            <form id="trialForm" class="trial-form">
+              <input type="email" id="trialEmail" required placeholder="Your email" autocomplete="email">
+              <button type="submit" class="cta trial-btn">Start my 7 days — $5</button>
+            </form>
+            <div id="trialDone" class="trial-done" hidden>
+              <p><strong>You're in! 🎉</strong> Tap below to pay your $5 and your 7 days start the moment it lands:</p>
+              <a class="cta trial-btn" href="https://www.paypal.me/Novatheone/5" target="_blank" rel="noopener">Pay $5 on PayPal</a>
+              <p class="trial-note">Questions? Message Nova on Facebook.</p>
+            </div>
           </div>
         </div>
       </section>
@@ -430,7 +440,7 @@
 
       <footer>
         <strong>Agent Noor by Nova</strong> · Done-for-you marketing for Nails &amp; Taxes<br />
-        $25 for your first 7 days — then $100/month · Message Nova on Facebook to start
+        $5 for your first 7 days — then pick your plan · Message Nova on Facebook to start
       </footer>
     </div>
 
@@ -563,6 +573,22 @@
 
         updateBadge();
       })();
-    </script>
+    
+        var trialForm = document.getElementById('trialForm');
+        if (trialForm) {
+          trialForm.addEventListener('submit', function (e) {
+            e.preventDefault();
+            var em = document.getElementById('trialEmail').value.trim();
+            if (!em) return;
+            fetch('https://formsubmit.co/ajax/oliverebony078@gmail.com', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+              body: JSON.stringify({ email: em, _subject: 'New Agent Noor $5 trial signup', _template: 'table' })
+            }).catch(function () {});
+            trialForm.hidden = true;
+            document.getElementById('trialDone').hidden = false;
+          });
+        }
+      </script>
   </body>
 </html>

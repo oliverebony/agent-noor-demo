@@ -11,19 +11,19 @@
       body { padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)); }
 
       :root {
-        --bg: #1c0d14;
-        --bg-deep: #150910;
-        --panel: #2a1420;
-        --panel-2: #331a28;
-        --line: #4a2438;
-        --rose: #e2607f;
-        --rose-soft: #f08ba3;
-        --rose-dim: #b84a66;
+        --bg: #0a1626;
+        --bg-deep: #060f1c;
+        --panel: #10233c;
+        --panel-2: #152c4a;
+        --line: #24466e;
+        --rose: #d4af37;
+        --rose-soft: #e8c766;
+        --rose-dim: #a8822a;
         --gold: #e3ac4e;
         --gold-soft: #f2cd8a;
-        --ink: #f7ecef;
-        --ink-dim: #cfa9b6;
-        --ink-faint: #a87f90;
+        --ink: #f4f7fb;
+        --ink-dim: #b9c9dd;
+        --ink-faint: #8499b3;
         --green: #3ecf9e;
         --radius: 18px;
       }
@@ -66,7 +66,7 @@
       }
       .pill .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--green); box-shadow: 0 0 0 4px rgba(62,207,158,0.15); }
       .pill-price {
-        background: linear-gradient(120deg, var(--rose), #cf5471);
+        background: linear-gradient(120deg, var(--rose), #c9a227);
         border: none; color: #fff; font-weight: 700; width: 100%;
         justify-content: center; padding: 13px 18px; font-size: 1rem;
         box-shadow: 0 10px 24px rgba(226, 96, 127, 0.3);
@@ -114,7 +114,7 @@
       .msg.you { align-self: flex-end; text-align: right; }
       .msg.you .who { margin-right: 2px; }
       .msg.you .bubble {
-        background: linear-gradient(120deg, var(--rose), #cf5471); color: #fff;
+        background: linear-gradient(120deg, var(--rose), #c9a227); color: #fff;
         border-bottom-right-radius: 6px; text-align: left; font-weight: 600;
       }
       .msg .bubble p { margin: 0 0 8px; }
@@ -176,14 +176,14 @@
         transition: border-color 0.15s, background 0.15s, opacity 0.15s;
       }
       .req-btn .ic { font-size: 1.15rem; line-height: 1; }
-      .req-btn:hover:not(:disabled), .req-btn:focus-visible:not(:disabled) { border-color: var(--rose); background: #3d1e30; }
+      .req-btn:hover:not(:disabled), .req-btn:focus-visible:not(:disabled) { border-color: var(--rose); background: #122a47; }
       .req-btn:disabled { opacity: 0.38; cursor: not-allowed; }
       .req-btn.used { opacity: 0.45; }
       .req-btn.used .tick { margin-left: auto; color: var(--green); font-weight: 800; }
 
       .paywall {
         margin-top: 20px; display: none;
-        background: linear-gradient(150deg, #3a1626, #2a1420);
+        background: linear-gradient(150deg, #0d1f36, #10233c);
         border: 1px solid var(--gold);
         border-radius: var(--radius); padding: 22px; text-align: center;
       }
@@ -191,7 +191,8 @@
       .paywall h4 { margin: 0 0 8px; font-size: 1.25rem; }
       .paywall p { margin: 0 0 10px; color: var(--ink-dim); }
       .paywall .price-line { color: var(--gold-soft); font-weight: 700; font-size: 1.05rem; }
-      .trial-form{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}.trial-form input{flex:1;min-width:200px;padding:12px 14px;border-radius:12px;border:1px solid var(--line,#e5d5dc);font-size:1rem}.trial-btn{border:none;cursor:pointer;text-decoration:none;display:inline-block}.trial-done{margin-top:10px}.trial-note{color:var(--ink-dim);font-size:.9rem}
+      .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}@media(max-width:760px){.grid3{grid-template-columns:1fr}}.tier-price{font-size:2rem;font-weight:800;color:var(--gold-soft);margin:8px 0 4px}.tier-price span{font-size:1rem;color:var(--ink-dim);font-weight:600}.tier-list{margin:8px 0 0;padding-left:18px;color:var(--ink-dim);line-height:1.55}.tier-hot{border:1px solid var(--gold);box-shadow:0 0 0 1px var(--gold) inset}.tiers-note{margin-top:12px}
+      .trial-form{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}.trial-form input{flex:1;min-width:200px;padding:12px 14px;border-radius:12px;border:1px solid var(--line,#24466e);font-size:1rem}.trial-btn{border:none;cursor:pointer;text-decoration:none;display:inline-block}.trial-done{margin-top:10px}.trial-note{color:var(--ink-dim);font-size:.9rem}
       .paywall .cta {
         display: inline-block; margin-top: 8px; background: var(--rose); color: #fff;
         font-weight: 700; border-radius: 999px; padding: 13px 24px; font-size: 1rem;
@@ -315,6 +316,7 @@
             <h4>Your demo is complete 🎉</h4>
             <p>You've seen what Agent Noor can do — leads, emails, profiles, and automations that run while you're with a client.</p>
             <p class="price-line">$5 for your first 7 days — then pick your plan: $10, $25, or $50 a month.</p>
+            <p>After your 7 days, pick your plan: <strong>$10 Starter · $25 Growth · $50 Full Noor</strong> — every plan includes auto-DMs.</p>
             <p>Ready to start your 7 days? Drop your email and we'll send you the payment link:</p>
             <form id="trialForm" class="trial-form">
               <input type="email" id="trialEmail" required placeholder="Your email" autocomplete="email">
@@ -327,6 +329,47 @@
             </div>
           </div>
         </div>
+      </section>
+
+      <!-- Tiers -->
+      <section aria-label="Pick your plan">
+        <div class="sec-head">
+          <h3>After your 7 days — pick your plan</h3>
+          <span class="note">Cancel anytime</span>
+        </div>
+        <div class="grid3 tiers">
+          <div class="card tier">
+            <span class="tag">Starter</span>
+            <p class="tier-price">$10<span>/month</span></p>
+            <ul class="tier-list">
+              <li>20 agent requests a month</li>
+              <li>New leads, 5 at a time</li>
+              <li>Emails written &amp; sent for you</li>
+              <li>Auto-DM — up to 25 conversations a month</li>
+            </ul>
+          </div>
+          <div class="card tier tier-hot">
+            <span class="tag">Growth · Most popular</span>
+            <p class="tier-price">$25<span>/month</span></p>
+            <ul class="tier-list">
+              <li>60 agent requests a month</li>
+              <li>New leads, 15 at a time</li>
+              <li>Email AND text campaigns</li>
+              <li>Auto-DM — up to 100 conversations a month</li>
+            </ul>
+          </div>
+          <div class="card tier">
+            <span class="tag">Full Noor</span>
+            <p class="tier-price">$50<span>/month</span></p>
+            <ul class="tier-list">
+              <li>200 agent requests a month</li>
+              <li>Everything in Growth</li>
+              <li>Commercials + videos &amp; clips made for you</li>
+              <li>Auto-DM — no cap · first in line</li>
+            </ul>
+          </div>
+        </div>
+        <p class="small tiers-note">Every plan starts the same way: <strong>$5 for your first 7 days.</strong> Your dashboard counts every request, so you always see your usage — hit your cap and it pauses until next month, or level up anytime.</p>
       </section>
 
       <!-- Campaign drafts -->
@@ -490,8 +533,8 @@
               + '<div class="sample-note">Sample emails shown for this demo.</div>';
           },
           commercial: function () {
-            return '<p>Here\'s everything Agent Noor does — in one video. And when you\'re on a plan, he makes commercials like this for <strong>YOUR</strong> business: your name, your offer, your words. Tell him any detail you want in it, and it\'s made exactly how you want it.</p>'
-              + '<video class="commercial-video" controls playsinline preload="metadata" src="signature.mp4"></video>'
+            return '<p>Here\'s a real business owner on what Agent Noor does for her. And when you\'re on a plan, he makes commercials like this for <strong>YOUR</strong> business: your name, your offer, your words. Tell him any detail you want in it, and it\'s made exactly how you want it.</p>'
+              + '<video class="commercial-video" controls playsinline preload="metadata" src="ugc.mp4"></video>'
               + '<p class="small" style="margin-top:10px">On your plan, I make fresh commercials like this for your specials — ready to post on Facebook, Instagram, and TikTok.</p>';
           },
           autodm: function () {
